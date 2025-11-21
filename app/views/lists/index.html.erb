@@ -1,0 +1,15 @@
+<div class="banner" style="background-image: linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)), url(<%= Bookmark.all[0].movie.poster_url %>)">
+  <div class="container">
+    <h1>All lists</h1>
+    
+    <div><%= link_to raw('<button class="btn btn-primary mt-3">Create list</button>'), "lists/new" %></div>
+  </div>
+</div>
+
+<% @lists.each_with_index do |l, index| %>
+<% Bookmark.where(list_id: l.id).count === 0 ? movie_url="" : movie_url = Bookmark.where(list_id: l.id)[0].movie.poster_url %>
+<div class="card-category d-flex flex-column m-3 position-relative"  style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('<%= movie_url %>')">
+  <div><%= link_to l.name, list_path(l) %></div>
+        
+</div>
+<% end %>

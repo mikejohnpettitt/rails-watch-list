@@ -1,0 +1,28 @@
+<% Bookmark.where(list_id: @list.id).count === 0 ? movie_url = "" : movie_url = Bookmark.where(list_id: @list.id)[0].movie.poster_url %>
+
+<div class="banner" style="background-image: linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)), url(<%= movie_url %>)">
+  <div class="container">
+    <h1>"<%= @list.name %>"</h1>
+    
+    <div><%= link_to raw('<button class="btn btn-primary mt-3">Add a movie</button>'), new_list_bookmark_path(@list) %></div>
+  </div>
+</div>
+
+<div class="mt-3 link-light"><%= link_to "< back to lists", "/lists" %></div>
+
+<% Bookmark.where(list_id: @list.id).each do |b| %>
+
+<div class="card-category d-flex flex-column m-3 position-relative"  style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('<%= b.movie.poster_url %>')">
+  <div><%= b.movie.title %> - <%= b.movie.rating.round(1) %>/10</div>
+  <div class="fs-5 fw-light fst-italic">"<%= b.comment %>"</div>
+<div class="fs-6 fw-light link-light position-absolute top-0 start-100 translate-middle">
+ <%= link_to raw("<i class='fa-solid fa-circle-xmark'></i>"),
+            bookmark_path(b),
+            data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } 
+        %>
+        </div>
+        
+
+</div>
+<% end %>
+
